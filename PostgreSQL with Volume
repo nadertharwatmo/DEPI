@@ -1,0 +1,12 @@
+# Create a volume for PostgreSQL
+docker volume create postgres_data
+
+# Run PostgreSQL container
+docker run -d \
+  --name postgres_db \
+  -e POSTGRES_DB=petclinic \
+  -e POSTGRES_USER=petclinic \
+  -e POSTGRES_PASSWORD=petclinic \
+  -v postgres_data:/var/lib/postgresql/data \
+  -p 5432:5432 \
+  postgres:13
