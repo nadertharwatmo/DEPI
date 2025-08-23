@@ -1,13 +1,25 @@
-# 1) Install JDK and Git
+//#1 Install Java (JDK)
 sudo apt update
-sudo apt install -y openjdk-17-jdk git
+sudo apt install openjdk-17-jdk
 
-# 2) Clone PetClinic
+
+//#2 Install Maven (Build Tool)
+sudo apt install maven
+
+
+//#3 Clone the Spring PetClinic Repository
 git clone https://github.com/spring-projects/spring-petclinic.git
 cd spring-petclinic
 
-# 3) Build the app (uses the Maven wrapper included in the repo)
-./mvnw -q -DskipTests package   # first build will download dependencies
 
-# 4) Run it
-java -jar target/*.jar
+//#4 Build the Application
+./mvnw clean package
+
+
+//#5 use Maven to run the app directly
+./mvnw spring-boot:run
+
+
+//#6
+it should be working with http://localhost:8080
+
