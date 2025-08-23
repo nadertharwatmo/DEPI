@@ -1,0 +1,37 @@
+//#1 Pull & Run docker image
+docker run -d -p 8080:8080 springcommunity/spring-framework-petclinic:6.1.2
+
+//#2 to create the Dockerfile
+    1. Clone the Spring PetClinic Repository
+        git clone https://github.com/spring-projects/spring-petclinic.git
+        cd spring-petclinic
+
+    2. Create the Dockerfile:
+        # Use OpenJDK 17 as base image
+FROM openjdk:17-jdk
+
+# Set working directory inside the container
+WORKDIR /app
+
+# Copy the built JAR file to the container
+COPY target/*.jar app.jar
+
+# Expose port 8080
+EXPOSE 8080
+
+# Run the application
+ENTRYPOINT ["java", "-jar", "app.jar"]
+
+
+  3.Build the Spring PetClinic Application
+    # Build the application with Maven
+./mvnw clean package
+
+  4. Build the Docker Image
+
+
+//#
+
+
+
+//#
